@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnimeVerse - Read Anime & Comics Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #ff6b9d;
+            --secondary: #c44569;
+            --dark: #1a1a2e;
+            --darker: #16213e;
+            --light: #e94560;
+            --text: #ffffff;
+            --text-muted: #a0a0a0;
+        }
+
+        body {
+            background: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--primary), var(--light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(26, 26, 46, 0.9) 0%, var(--dark) 100%),
+                        url('https://picsum.photos/seed/animehero/1920/1080');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, var(--dark) 70%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(45deg, var(--primary), #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 5%;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary), var(--light));
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--darker);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255, 107, 157, 0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-image {
+            height: 350px;
+            background: var(--darker);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .card:hover .card-image img {
+            transform: scale(1.1);
+        }
+
+        .card-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, var(--darker) 0%, transparent 50%);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-rating {
+            color: #ffd700;
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-btn {
+            display: block;
+            text-align: center;
+            padding: 0.8rem;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .card-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .category-btn {
+            padding: 0.8rem 1.5rem;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--text);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker);
+            padding: 3rem 5% 1rem;
+            text-align: center;
+            border-top: 2px solid var(--primary);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .social {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social a {
+            width: 45px;
+            height: 45px;
+            background: var(--dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            border: 2px solid var(--primary);
+        }
+
+        .social a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            header {
+                justify-content: center;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">✦ AnimeVerse</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#anime">Anime</a></li>
+                <li><a href="#manga">Manga</a></li>
+                <li><a href="#manhwa">Manhwa</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Welcome to <span>AnimeVerse</span></h1>
+            <p>Your ultimate destination for reading anime, manga, manhwa, and manhua. Dive into endless stories and adventures.</p>
+            <a href="#anime" class="btn">Start Reading ✦</a>
+        </div>
+    </section>
+
+    <!-- Anime Section -->
+    <section id="anime">
+        <h2 class="section-title">🔥 Popular Anime</h2>
+        <div class="cards-grid">
+            <!-- Card 1 -->
+            <div class="card">
+                <div class="card-image">
+                    <span class="card-badge">Top Rated</span>
+                    <img src="https://picsum.photos/seed/demonslayer/400/560" alt="Demon Slayer">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Demon Slayer</h3>
+                    <div class="card-meta">
+                        <span>Action</span>
+                        <span class="card-rating">★ 9.5</span>
+                    </div>
+                    <p class="card-desc">Tanjiro Kamado joins the Demon Slayer Corps to turn his sister Nezuko back into a human.</p>
+                    <a href="#" class="card-btn">Read Now</a>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <div class="card-image">
+                    <span class="card-badge">Ongoing</span>
+                    <img src="https://picsum.photos/seed/jujutsu/400/560" alt="Jujutsu Kaisen">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Jujutsu Kaisen</h3>
+                    <div class="card-meta">
+                        <span>Supernatural</span>
+                        <span class="card-rating">★ 9.2</span>
+                    </div>
+                    <p class="card-desc">A boy swallows a cursed talisman and enters the world of Curses to protect his friends.</p>
+                    <a href="#" class="card-btn">Read Now</a>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <div class="card-image">
+                    <span class="card-badge">Classic</span>
+                    <img src="https://picsum.photos/seed/naruto/400/560" alt="Naruto">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Naruto</h3>
+                    <div class="card-meta">
+                        <span>Adventure</span>
+                        <span class="card-rating">★ 9.0</span>
+                    </div>
+                    <p class="card-desc">A young ninja seeks recognition and dreams of becoming the Hokage.</p>
+                    <a href="#" class="card-btn">Read Now</a>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card">
+                <div class="card-image">
+                    <span class="card-badge">Popular</span>
+                    <img src="https://picsum.photos/seed/onepiece/400/560" alt="One Piece">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">One Piece</h3>
+                    <div class="card-meta">
+                        <span>Adventure</span>
+                        <span class="card-rating">★ 9.4</span>
+                    </div>
+                    <p class="card-desc">Monkey D. Luffy sets sail to find the greatest treasure ever - the One Piece.</p>
+                    <a href="#" class="card-btn">Read Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manga Section -->
+    <section id="manga">
+        <h2 class="section-title">📚 Popular Manga</h2>
+        <div class="categories">
+            <button class="category-btn active">All</button>
+            <button class="category-btn">Action</button>
+            <button class="category-btn">Romance</button>
+            <button class="category-btn">Fantasy</button>
+            <button class="category-btn">Horror</button>
+        </div>
+        <div class="cards-grid">
+            <!-- Card 1 -->
+            <div class="card">
+                <div class="card-image">
+                    <span class="card-badge">Completed</span>
+                    <img src="https://picsum.photos/seed/bleach/400/560" alt="Bleach">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Bleach</h3>
+                    <div class="card-meta">
+                        <span>Action</span>
+                        <span class="card-rating">★ 8.8</span>
+                    </div>
+                    <p class="card-desc">Ichigo Kurosaki gains the powers of a Soul Reaper and must protect the living world.</p>
+                    <a href="#" class="card-btn">Read Now</a>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <div class="card-image">
+                    <span class="card-badge">Completed</span>
+                    <img src="https://picsum.photos/seed/aot/400/560" alt="Attack on Titan">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Attack on Titan</h3>
+                    <div class="card-meta">
+                        <span>Drama</span>
+                        <span class="card-rating">★ 9.3</span>
+                    </div>
+                    <p class="card-desc">Humanity lives inside cities surrounded by enormous walls due to the Titans.</p>
+                    <a href="#" class="card-btn">Read Now</a>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <div class="card-image">
+                    <span class="card-badge">Ongoing</span>
+                    <img src="https://picsum.photos/seed/chainsaw/400/560" alt="Chainsaw Man">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Chainsaw Man</h3>
+                    <div class="card-meta">
+                        <span>Action</span>
+                        <span class="card-rating">★ 8.9</span>
+                    </div>
+                    <p class="card-desc">Denji merges with his devil dog Pochita to become Chainsaw Man.</p>
+                    <a href="#" class="card-btn">Read Now</a>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card">
+                <div class="card-image">
+                    <span class="card-badge">Completed</span>
+                    <img src="https://picsum.photos/seed/myhero/400/560" alt="My Hero Academia">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">My Hero Academia</h3>
+                    <div class="card-meta">
+                        <span>Superhero</span>
+                        <span class="card-rating">★ 8.7</span>
+                    </div>
+                    <p class="card-desc">In a world of heroes, a boy without powers dreams of becoming the greatest hero.</p>
+                    <a href="#" class="card-btn">Read Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manhwa Section -->
+    <section id="manhwa">
+        <h2 class="section-title">🎨 Popular Manhwa</h2>
+        <div class="cards-grid">
+            <!-- Card 1 -->
+            <div class="card">
+                <div class="card-image">
+                    <span class="card-badge">Trending</span>
+                    <img src="https://picsum.photos/seed/towerofgod/400/560" alt="Tower of God">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Tower of God</h3>
+                    <div class="card-meta">
+                        <span>Fantasy</span>
+                        <span class="card-rating">★ 9.1</span>
+                    </div>
+                    <p class="card-desc">Twenty-fifth Bam enters a mysterious tower seeking to reach the top.</p>
+                    <a href="#" class="card-btn">Read Now</a>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <div class="card-image">
+                    <span class="card-badge">Popular</span>
+                    <img src="https://picsum.photos/seed/noblesse/400/560" alt="Noblesse">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Noblesse</h3>
+                    <div class="card-meta">
+                        <span>Action</span>
+                        <span class="card-rating">★ 8.9</span>
+                    </div>
+                    <p class="card-desc">A powerful vampire awakens after 820 years in modern-day Seoul.</p>
+                    <a href="#" class="card-btn">Read Now</a>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <div class="card-image">
+                    <span class="card-badge">Ongoing</span>
+                    <img src="https://picsum.photos/seed/godofhighschool/400/560" alt="The God of High School">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">The God of High School</h3>
+                    <div class="card-meta">
+                        <span>Action</span>
+                        <span class="card-rating">★ 8.6</span>
+                    </div>
+                    <p class="card-desc">Martial artists compete in a tournament with deadly stakes.</p>
+                    <a href="#" class="card-btn">Read Now</a>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card">
+                <div class="card-image">
+                    <span class="card-badge">Hit</span>
+                    <img src="https://picsum.photos/seed/sololeveling/400/560" alt="Solo Leveling">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Solo Leveling</h3>
+                    <div class="card-meta">
+                        <span>Fantasy</span>
+                        <span class="card-rating">★ 9.4</span>
+                    </div>
+                    <p class="card-desc">The weakest hunter Sung Jinwoo becomes the strongest through a mysterious system.</p>
+                    <a href="#" class="card-btn">Read Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="about">
+        <div class="social">
+            <a href="#">𝕏</a>
+            <a href="#">📘</a>
+            <a href="#">📸</a>
+            <a href="#">💬</a>
+        </div>
+        <div class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">FAQ</a>
+        </div>
+        <p class="copyright">© 2026 AnimeVerse. All rights reserved. Made with ❤️ for anime fans</p>
+    </footer>
+</body>
+</html>
